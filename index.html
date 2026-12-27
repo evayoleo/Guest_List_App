@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guest List Application</title>
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+    <div class="app-card">
+    <h1>Guest List Application</h1>
+    <p>Enter your name to check whether you are on the guest list.</p>
+    <p id="guestCount"></p>
+    <p id="guestNames"></p>
+    <input type="text" id="visitorName" placeholder="Enter your name">
+    <button id="checkButton">Check Guest List</button>
+    <p id="result"></p>
+    <script>
+        // Create an array containing the names of our invited guests
+        const guestList = ["Mary", "John", "Peter", "Grace", "David"];
+        // Find the name-entry field in the HTML document
+        const nameInput = document.getElementById("visitorName");
+        // Find the Check Guest List button in the HTML document
+        const checkButton = document.getElementById("checkButton");
+        // Allow the visitor to check their name by pressing Enter
+       nameInput.addEventListener("keydown", function(event) {
+       if (event.key === "Enter") {
+        checkButton.click();
+        }
+       });
+        // Clear the previous message when the visitor starts typing
+        nameInput.addEventListener("input", function() {
+        result.textContent = "";
+        });
+        // Find the paragraph where we will display the result
+        const result = document.getElementById("result");
+        // Find the paragraph where we will display the guest count
+        const guestCount = document.getElementById("guestCount");
+        // Find the paragraph where we will display the guest names
+        const guestNames = document.getElementById("guestNames");
+        // Display the total number of invited guests
+        guestCount.textContent = "There are currently " + guestList.length + " invited guests.";
+        
+        // Create a heading and an unordered list of invited guests
+        guestNames.innerHTML = "<div><strong>Invited Guests</strong></div><ul>" +
+        guestList.map(name => "<li>" + name + "</li>").join("") +
+        "</ul>";
+        // Listen for a click on the Check Guest List button
+        checkButton.addEventListener("click", function() {
+        // Get the name typed by the visitor
+        const visitorName = nameInput.value.trim().toLowerCase();
+        result.textContent = "";
+        // Check whether the visitor entered a name
+       if (visitorName === "") {
+       result.textContent = "Please enter your name first.";
+       return;
+       } 
+        // Check whether the visitor's name is in the guest list
+        const isInvited = guestList.map(name => name.toLowerCase()).includes(visitorName);
+        // Display a message depending on the result
+        if (isInvited) {
+        result.textContent = "Welcome! You are on the guest list.";
+        result.style.color = "green";
+        } else {
+        result.textContent = "Sorry, you are not on the guest list.";
+        result.style.color = "red";
+       }
+       });
+
+    </script>
+    </div>
+</body>
+    
+</html>
